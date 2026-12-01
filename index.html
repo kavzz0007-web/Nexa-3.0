@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>NEXA — Your Little Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">♡</span>
+        <span>NEXA<small>your little companion</small></span>
+      </a>
+      <button class="connect-btn" id="connectBtn">Connect device</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL BUDDY</p>
+          <h1>Hello, sunshine! <span>☀️</span></h1>
+          <p class="muted">A little companion for your everyday life.</p>
+        </div>
+        <div class="avatar">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+      </section>
+
+      <section class="status-card">
+        <div class="status-top">
+          <div>
+            <span class="section-kicker">YOUR NEXA DEVICE</span>
+            <h2 id="deviceStatus">Not connected</h2>
+            <p class="muted" id="deviceHint">Connect your ESP32 to get started.</p>
+          </div>
+          <div class="device-icon">♡</div>
+        </div>
+        <div class="device-bottom">
+          <span id="connectionDot" class="dot"></span>
+          <span id="connectionText">Waiting for connection</span>
+          <button class="text-btn" id="disconnectBtn" disabled>Disconnect</button>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <span class="card-icon">🕒</span>
+          <p class="card-label">PHONE TIME</p>
+          <h2 id="clock">--:--</h2>
+          <p id="dateText" class="muted">Loading date...</p>
+        </article>
+        <article class="info-card weather-card">
+          <span class="card-icon">🌤️</span>
+          <p class="card-label">LOCAL WEATHER</p>
+          <h2 id="temperature">--°C</h2>
+          <p id="weatherText" class="muted">Weather not loaded</p>
+          <button class="small-btn" id="weatherBtn">Get weather</button>
+        </article>
+      </section>
+
+      <section class="section" id="buddySection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LITTLE FRIEND</p>
+            <h2>Buddy expressions</h2>
+          </div>
+          <span class="pill">OLED face</span>
+        </div>
+
+        <div class="buddy-card">
+          <div class="buddy-preview">
+            <div class="buddy-ears"><span></span><span></span></div>
+            <div class="buddy-face">
+              <div class="face-eyes" id="faceEyes">● ●</div>
+              <div class="face-mouth" id="faceMouth">⌣</div>
+            </div>
+          </div>
+          <h3 id="moodTitle">Feeling happy!</h3>
+          <p class="muted" id="moodDescription">Your buddy is ready to spend the day with you.</p>
+          <div class="expression-grid">
+            <button class="expression-btn active" data-mood="happy">😊<span>Happy</span></button>
+            <button class="expression-btn" data-mood="sad">🥺<span>Sad</span></button>
+            <button class="expression-btn" data-mood="sleepy">😴<span>Sleepy</span></button>
+            <button class="expression-btn" data-mood="excited">🤩<span>Excited</span></button>
+          </div>
+          <p class="tiny-note">Choose an expression to update your OLED when connected.</p>
+        </div>
+      </section>
+
+      <section class="section" id="notesSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAVE YOUR THOUGHTS</p>
+            <h2>My notes</h2>
+          </div>
+          <span class="pill" id="noteCount">0 notes</span>
+        </div>
+
+        <div class="panel">
+          <input id="noteTitle" type="text" placeholder="Note title">
+          <textarea id="noteContent" rows="3" placeholder="Write something you don't want to forget..."></textarea>
+          <div class="form-actions">
+            <button class="primary-btn" id="saveNoteBtn">Save note</button>
+            <button class="secondary-btn" id="cancelEditBtn" hidden>Cancel edit</button>
+          </div>
+          <p class="tiny-note">Your notes are saved in this browser on this device.</p>
+        </div>
+        <div class="note-list" id="noteList"></div>
+      </section>
+
+      <section class="section" id="remindersSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DON'T FORGET</p>
+            <h2>Smart reminders</h2>
+          </div>
+          <span class="pill" id="reminderCount">0 reminders</span>
+        </div>
+
+        <div class="panel">
+          <input id="reminderTitle" type="text" placeholder="What should I remind you about?">
+          <label for="reminderDate">Date and time</label>
+          <input id="reminderDate" type="datetime-local">
+          <button class="primary-btn full-btn" id="addReminderBtn">＋ Add reminder</button>
+          <p class="tiny-note">Keep this website open for reminders to trigger. Browser notifications require permission.</p>
+        </div>
+        <div class="reminder-list" id="reminderList"></div>
+      </section>
+
+      <section class="section" id="notificationsSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STAY UPDATED</p>
+            <h2>Phone notifications</h2>
+          </div>
+          <span class="pill">Notification inbox</span>
+        </div>
+
+        <div class="notification-info">
+          <div class="notification-symbol">🔔</div>
+          <div>
+            <h3>Connect your phone notifications</h3>
+            <p class="muted">Automatic WhatsApp, Instagram, SMS and call notifications need a separate Android companion app with Notification Listener permission.</p>
+          </div>
+        </div>
+
+        <div class="notification-actions">
+          <button class="secondary-btn" id="permissionBtn">Enable browser alerts</button>
+          <button class="secondary-btn" id="demoNotificationBtn">Test notification</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+          <div class="empty-state">Your notification inbox is empty ♡</div>
+        </div>
+      </section>
+
+      <section class="section" id="settingsSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h2>Settings</h2>
+          </div>
+        </div>
+        <div class="panel settings-panel">
+          <div class="setting-row">
+            <div><strong>OLED blinking</strong><p class="muted">Let your buddy blink automatically.</p></div>
+            <label class="switch"><input type="checkbox" id="blinkToggle" checked><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>Send phone time to OLED</strong><p class="muted">Synchronize your phone clock.</p></div>
+            <label class="switch"><input type="checkbox" id="timeToggle" checked><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>Send weather to OLED</strong><p class="muted">Share the latest weather reading.</p></div>
+            <label class="switch"><input type="checkbox" id="weatherToggle" checked><span></span></label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="#" class="nav-link active" data-target="top">⌂<span>Home</span></a>
+      <a href="#buddySection" class="nav-link">♡<span>Buddy</span></a>
+      <a href="#notesSection" class="nav-link">✎<span>Notes</span></a>
+      <a href="#remindersSection" class="nav-link">◷<span>Reminders</span></a>
+      <a href="#notificationsSection" class="nav-link">♧<span>Alerts</span></a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
